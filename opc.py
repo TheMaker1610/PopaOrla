@@ -2,6 +2,9 @@ from opcua import Server, Client
 import time
 import config
 import DB
+from logger import log_class_methods, log_method
+
+@log_class_methods
 class OpcuaServer:
     def __init__(self):
         self.server = Server()
@@ -23,6 +26,7 @@ class OpcuaServer:
         self.server.stop()
         print("OPC UA сервер остановлен")
 
+@log_method
 def opcua_client_worker(server):
     """Клиент, который читает данные с сервера и сохраняет в БД"""
     client = Client(config.OPC_SERVER_URL)

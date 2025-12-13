@@ -1,0 +1,48 @@
+[run]
+# Файлы для измерения покрытия
+source = .
+
+# Исключить из покрытия
+omit =
+    tests/*
+    */tests/*
+    */__pycache__/*
+    */venv/*
+    */env/*
+    setup.py
+    run_tests.py
+    logging_example.py
+    GUI.ipynb
+
+[report]
+# Точность в процентах
+precision = 2
+
+# Показывать строки без покрытия
+show_missing = True
+
+# Пропускать пустые файлы
+skip_empty = True
+
+# Исключить файлы
+exclude_lines =
+    # Стандартные исключения
+    pragma: no cover
+    def __repr__
+    raise AssertionError
+    raise NotImplementedError
+    if __name__ == .__main__.:
+    if TYPE_CHECKING:
+    @abstractmethod
+
+    # Отладочный код
+    import pdb
+    pdb.set_trace()
+
+[html]
+# Директория для HTML отчёта
+directory = htmlcov
+
+[xml]
+# Файл для XML отчёта
+output = coverage.xml

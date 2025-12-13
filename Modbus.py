@@ -2,8 +2,9 @@ import time
 from pymodbus.client import ModbusTcpClient
 import struct
 import config
+from logger import log_method
 
-
+@log_method
 def read_modbus_value():
     """Чтение значения из устройства по Modbus TCP"""
     try:
@@ -12,7 +13,7 @@ def read_modbus_value():
             response = client.read_holding_registers(
                 address=config.MODBUS_ADDRESS,
                 count=2,
-                slave=config.MODBUS_UNIT
+                device_id=config.MODBUS_UNIT
             )
             if response.isError():
                 print(f"Ошибка Modbus: {response}")
@@ -25,7 +26,7 @@ def read_modbus_value():
         print(f"Ошибка подключения Modbus: {e}")
         return None
 
-
+@log_method
 def simulate_device(server):
     # Чтение данных с реального устройства по Modbus
     while True:

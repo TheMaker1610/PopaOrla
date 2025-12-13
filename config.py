@@ -23,3 +23,9 @@ DB_CONFIG = {
     "user": config['SQLITE']['USER'],
     "password": config['SQLITE']['PASSWORD']
     }
+
+# Настройки логирования
+LOGGING_ENABLED = config.getboolean('LOGGING', 'ENABLED', fallback=True)
+LOG_LEVEL = config.get('LOGGING', 'LEVEL', fallback='INFO')
+LOG_FILE = config.get('LOGGING', 'LOG_FILE', fallback='app.log')
+LOG_TO_CONSOLE = config.getboolean('LOGGING', 'LOG_TO_CONSOLE', fallback=True)

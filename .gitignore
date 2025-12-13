@@ -50,5 +50,19 @@ venv.bak/
 .DS_Store
 Thumbs.db
 
+# Log files
+*.log
+
+# Test coverage
+.coverage
+coverage.xml
+htmlcov/
+.pytest_cache/
+*.cover
+
+# Test databases
+*.db
+test_*.db
+
 # Configuration files (uncomment if contains sensitive data)
 # setup.ini
